@@ -1,8 +1,5 @@
 import { Component, inject } from '@angular/core';
-import {
-  IonHeader, IonToolbar, IonTitle, IonContent,
-  IonList, IonItem, IonLabel, IonButton,
-} from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonButton } from '@ionic/angular';
 
 import { RecipeService } from '../services/recipe.service';
 
@@ -13,14 +10,4 @@ import { RecipeService } from '../services/recipe.service';
 })
 export class Tab1Page {
   protected readonly recipeService = inject(RecipeService);
-
-  addDemo(): void {
-    void this.recipeService.add({
-      title: 'Špagety carbonara',
-      category: 'Těstoviny',
-      prepTimeMin: 25,
-      ingredients: ['špagety', 'vejce', 'slanina', 'parmazán'],
-      steps: 'Uvař těstoviny, usmaž slaninu a vše promíchej s vejci a sýrem.',
-    });
-  }
 }
