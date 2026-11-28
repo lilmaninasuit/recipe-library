@@ -1,15 +1,37 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title> Tab 2 </ion-title>
+    <ion-title>Nový recept</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item>
+      <ion-input label="Název" labelPlacement="floating" [(ngModel)]="title"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="Kategorie" labelPlacement="floating" [(ngModel)]="category"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Doba přípravy (min)"
+        labelPlacement="floating"
+        type="number"
+        [(ngModel)]="prepTimeMin"
+      ></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-textarea
+        label="Ingredience (každá na nový řádek)"
+        labelPlacement="floating"
+        [autoGrow]="true"
+        [(ngModel)]="ingredientsText"
+      ></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-textarea label="Postup" labelPlacement="floating" [autoGrow]="true" [(ngModel)]="steps"></ion-textarea>
+    </ion-item>
+  </ion-list>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ion-button expand="block" [disabled]="!isValid" (click)="save()">Uložit recept</ion-button>
 </ion-content>
