@@ -8,7 +8,7 @@
   <ion-list>
     @for (r of recipeService.recipes(); track r.id) {
       <ion-item>
-        <ion-label>
+        <ion-label [routerLink]="['/recipe', r.id]" style="cursor: pointer">
           <h2>{{ r.title }}</h2>
           <p>{{ r.category }} · {{ r.prepTimeMin }} min</p>
         </ion-label>

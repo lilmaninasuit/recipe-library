@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   IonHeader,
   IonToolbar,
@@ -19,6 +20,7 @@ import { RecipeService } from '../services/recipe.service';
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   imports: [
+    RouterLink,
     IonHeader,
     IonToolbar,
     IonTitle,
