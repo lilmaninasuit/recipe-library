@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Objevit recepty</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-searchbar
+    placeholder="Hledat anglicky, např. chicken"
+    [(ngModel)]="query"
+    (keyup.enter)="search()"
+  ></ion-searchbar>
+  <ion-button expand="block" class="ion-margin-horizontal" (click)="search()">Hledat</ion-button>
+
+  @if (loading()) {
+    <div class="ion-text-center ion-padding"><ion-spinner></ion-spinner></div>
+  } @else if (error(); as e) {
+    <p class="ion-padding">{{ e }}</p>
+    <ion-button expand="block" fill="outline" class="ion-margin-horizontal" (click)="search()">
+      Zkusit znovu
+    </ion-button>
+  } @else if (searched() && results().length === 0) {
+    <p class="ion-padding">Nic nebylo nalezeno.</p>
+  } @else {
+    <ion-list>
+      @for (r of results(); track r.externalId) {
+        <ion-item>
+          <ion-thumbnail slot="start">
+            <img [src]="r.thumbnail" [alt]="r.recipe.title" />
+          </ion-thumbnail>
+          <ion-label>
+            <h2>{{ r.recipe.title }}</h2>
+            <p>{{ r.recipe.category }}</p>
+          </ion-label>
+          <ion-button slot="end" size="small" [disabled]="isAdded(r)" (click)="add(r)">
+            {{ isAdded(r) ? 'Přidáno' : 'Přidat' }}
+          </ion-button>
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>
