@@ -40,9 +40,7 @@ export class RecipeService {
   }
 
   async toggleFavorite(id: string): Promise<void> {
-    this._recipes.update((list) =>
-      list.map((r) => (r.id === id ? { ...r, favorite: !r.favorite } : r)),
-    );
+    this._recipes.update((list) => list.map((r) => (r.id === id ? { ...r, favorite: !r.favorite } : r)));
     await this.persist();
   }
 }
