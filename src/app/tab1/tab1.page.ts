@@ -18,6 +18,10 @@ import { heart, heartOutline, search, trashOutline } from 'ionicons/icons';
 
 import { RecipeService } from '../services/recipe.service';
 
+function normalize(category: string): string {
+  return category.trim().toLocaleLowerCase('cs');
+}
+
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
@@ -41,23 +45,29 @@ export class Tab1Page {
 
   private readonly selectedCategory = signal<string | null>(null);
 
-  protected readonly categories = computed(() => {
-    const names = this.recipeService
-      .recipes()
-      .map((r) => r.category.trim())
-      .filter((c) => c !== '');
-    return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'cs'));
+    protected readonly categories = computed(() => {
+    const byKey = new Map<string, string>();
+    for (const recipe of this.recipeService.recipes()) {
+      const name = recipe.category.trim();
+      const key = normalize(name);
+      if (key !== '' && !byKey.has(key)) {
+        byKey.set(key, name.charAt(0).toLocaleUpperCase('cs') + name.slice(1));
+      }
+    }
+    return [...byKey]
+      .map(([key, label]) => ({ key, label }))
+      .sort((a, b) => a.label.localeCompare(b.label, 'cs'));
   });
 
   protected readonly activeCategory = computed(() => {
     const selected = this.selectedCategory();
-    return selected !== null && this.categories().includes(selected) ? selected : null;
+    return selected !== null && this.categories().some((c) => c.key === selected) ? selected : null;
   });
 
   protected readonly filteredRecipes = computed(() => {
     const category = this.activeCategory();
     const list = this.recipeService.recipes();
-    return category === null ? list : list.filter((r) => r.category.trim() === category);
+    return category === null ? list : list.filter((r) => normalize(r.category) === category);
   });
 
   constructor() {

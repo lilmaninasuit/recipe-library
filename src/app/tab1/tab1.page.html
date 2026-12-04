@@ -13,8 +13,8 @@
   @if (categories().length > 0) {
   <div style="display: flex; flex-wrap: wrap; padding: 8px 12px 0">
     <ion-chip color="primary" [outline]="activeCategory() !== null" (click)="selectCategory(null)">Vše</ion-chip>
-    @for (c of categories(); track c) {
-    <ion-chip color="primary" [outline]="activeCategory() !== c" (click)="selectCategory(c)">{{ c }}</ion-chip>
+    @for (c of categories(); track c.key) {
+    <ion-chip color="primary" [outline]="activeCategory() !== c.key" (click)="selectCategory(c.key)">{{ c.label }}</ion-chip>
     }
   </div>
   }
