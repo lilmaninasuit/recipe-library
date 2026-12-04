@@ -3,18 +3,19 @@ import { RouterLink } from '@angular/router';
 import {
   IonButton,
   IonButtons,
+  IonCard,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
   IonChip,
   IonContent,
   IonHeader,
   IonIcon,
-  IonItem,
-  IonLabel,
-  IonList,
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { heart, heartOutline, search, trashOutline } from 'ionicons/icons';
+import { bookOutline, heart, heartOutline, search, timeOutline, trashOutline } from 'ionicons/icons';
 
 import { RecipeService } from '../services/recipe.service';
 
@@ -25,17 +26,18 @@ function normalize(category: string): string {
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
-  imports: [
+    imports: [
     RouterLink,
     IonButton,
     IonButtons,
+    IonCard,
+    IonCardHeader,
+    IonCardSubtitle,
+    IonCardTitle,
     IonChip,
     IonContent,
     IonHeader,
     IonIcon,
-    IonItem,
-    IonLabel,
-    IonList,
     IonTitle,
     IonToolbar,
   ],
@@ -71,7 +73,7 @@ export class Tab1Page {
   });
 
   constructor() {
-    addIcons({ heart, heartOutline, search, trashOutline });
+    addIcons({ bookOutline, heart, heartOutline, search, timeOutline, trashOutline });
   }
 
   selectCategory(category: string | null): void {

@@ -14,26 +14,39 @@
   <div style="display: flex; flex-wrap: wrap; padding: 8px 12px 0">
     <ion-chip color="primary" [outline]="activeCategory() !== null" (click)="selectCategory(null)">Vše</ion-chip>
     @for (c of categories(); track c.key) {
-    <ion-chip color="primary" [outline]="activeCategory() !== c.key" (click)="selectCategory(c.key)">{{ c.label }}</ion-chip>
+    <ion-chip color="primary" [outline]="activeCategory() !== c.key" (click)="selectCategory(c.key)">{{
+      c.label
+      }}</ion-chip>
     }
   </div>
   }
-  <ion-list>
-    @for (r of filteredRecipes(); track r.id) {
-    <ion-item>
-      <ion-label [routerLink]="['/recipe', r.id]" style="cursor: pointer">
-        <h2>{{ r.title }}</h2>
-        <p>{{ r.category }} · {{ r.prepTimeMin }} min</p>
-      </ion-label>
-      <ion-button fill="clear" slot="end" (click)="toggleFavorite(r.id)">
-        <ion-icon slot="icon-only" [name]="r.favorite ? 'heart' : 'heart-outline'"></ion-icon>
-      </ion-button>
-      <ion-button fill="clear" color="danger" slot="end" (click)="remove(r.id)">
-        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
-      </ion-button>
-    </ion-item>
-    } @empty {
-    <ion-item><ion-label>Zatím žádné recepty.</ion-label></ion-item>
-    }
-  </ion-list>
+
+  @for (r of filteredRecipes(); track r.id) {
+      <ion-card>
+      <ion-card-header [routerLink]="['/recipe', r.id]" style="cursor: pointer">
+        <ion-card-subtitle>{{ r.category }}</ion-card-subtitle>
+        <ion-card-title>{{ r.title }}</ion-card-title>
+      </ion-card-header>
+      <div style="display: flex; align-items: center; padding: 0 8px 4px 16px">
+        <div
+          [routerLink]="['/recipe', r.id]"
+          style="display: flex; align-items: center; gap: 6px; flex: 1; cursor: pointer; color: var(--ion-color-medium)"
+        >
+          <ion-icon name="time-outline"></ion-icon>
+          {{ r.prepTimeMin }} min
+        </div>
+        <ion-button fill="clear" (click)="toggleFavorite(r.id)">
+          <ion-icon slot="icon-only" [name]="r.favorite ? 'heart' : 'heart-outline'"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" color="danger" (click)="remove(r.id)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-card>
+  } @empty {
+  <div style="text-align: center; padding: 64px 24px; color: var(--ion-color-medium)">
+    <ion-icon name="book-outline" style="font-size: 64px"></ion-icon>
+    <p>Zatím žádné recepty.<br />Přidej první v záložce Přidat.</p>
+  </div>
+  }
 </ion-content>
