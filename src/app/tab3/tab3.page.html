@@ -5,16 +5,23 @@
 </ion-header>
 
 <ion-content>
-  <ion-list>
-    @for (r of favorites(); track r.id) {
-      <ion-item [routerLink]="['/recipe', r.id]" button>
-        <ion-label>
-          <h2>{{ r.title }}</h2>
-          <p>{{ r.category }} · {{ r.prepTimeMin }} min</p>
-        </ion-label>
-      </ion-item>
-    } @empty {
-      <ion-item><ion-label>Zatím nemáš žádné oblíbené recepty.</ion-label></ion-item>
-    }
-  </ion-list>
+  @for (r of favorites(); track r.id) {
+    <ion-card [routerLink]="['/recipe', r.id]" style="cursor: pointer">
+      <ion-card-header>
+        <ion-card-subtitle>{{ r.category }}</ion-card-subtitle>
+        <ion-card-title>{{ r.title }}</ion-card-title>
+      </ion-card-header>
+      <div
+        style="display: flex; align-items: center; gap: 6px; padding: 0 16px 16px; color: var(--ion-color-medium)"
+      >
+        <ion-icon name="time-outline"></ion-icon>
+        {{ r.prepTimeMin }} min
+      </div>
+    </ion-card>
+  } @empty {
+    <div style="text-align: center; padding: 64px 24px; color: var(--ion-color-medium)">
+      <ion-icon name="heart-outline" style="font-size: 64px"></ion-icon>
+      <p>Zatím nemáš žádné oblíbené recepty.<br />Srdíčkem je označíš v záložce Recepty.</p>
+    </div>
+  }
 </ion-content>
