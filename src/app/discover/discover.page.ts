@@ -78,7 +78,7 @@ export class DiscoverPage {
   isAdded(result: MealResult): boolean {
     return this.added().includes(result.externalId);
   }
-  
+
   ionViewDidEnter(): void {
     void this.searchbar()?.setFocus();
   }

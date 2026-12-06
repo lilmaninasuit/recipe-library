@@ -13,12 +13,20 @@
       <ion-input label="Kategorie" labelPlacement="floating" [(ngModel)]="category"></ion-input>
     </ion-item>
     <ion-item>
-      <ion-input label="Doba přípravy (min)" labelPlacement="floating" type="number"
-        [(ngModel)]="prepTimeMin"></ion-input>
+      <ion-input
+        label="Doba přípravy (min)"
+        labelPlacement="floating"
+        type="number"
+        [(ngModel)]="prepTimeMin"
+      ></ion-input>
     </ion-item>
     <ion-item>
-      <ion-textarea label="Ingredience (každá na nový řádek)" labelPlacement="floating" [autoGrow]="true"
-        [(ngModel)]="ingredientsText"></ion-textarea>
+      <ion-textarea
+        label="Ingredience (každá na nový řádek)"
+        labelPlacement="floating"
+        [autoGrow]="true"
+        [(ngModel)]="ingredientsText"
+      ></ion-textarea>
     </ion-item>
     <ion-item>
       <ion-textarea label="Postup" labelPlacement="floating" [autoGrow]="true" [(ngModel)]="steps"></ion-textarea>

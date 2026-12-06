@@ -39,9 +39,7 @@ export class RecipeDetailPage {
   private readonly recipeService = inject(RecipeService);
   private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id');
 
-  protected readonly recipe = computed(() =>
-    this.recipeService.recipes().find((r) => r.id === this.id),
-  );
+  protected readonly recipe = computed(() => this.recipeService.recipes().find((r) => r.id === this.id));
 
   constructor() {
     addIcons({ heart, heartOutline });

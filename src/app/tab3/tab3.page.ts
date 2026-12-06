@@ -35,9 +35,7 @@ import { RecipeService } from '../services/recipe.service';
 export class Tab3Page {
   private readonly recipeService = inject(RecipeService);
 
-  protected readonly favorites = computed(() =>
-    this.recipeService.recipes().filter((r) => r.favorite),
-  );
+  protected readonly favorites = computed(() => this.recipeService.recipes().filter((r) => r.favorite));
 
   constructor() {
     addIcons({ heartOutline, timeOutline });

@@ -26,7 +26,7 @@ function normalize(category: string): string {
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
-    imports: [
+  imports: [
     RouterLink,
     IonButton,
     IonButtons,
@@ -47,7 +47,7 @@ export class Tab1Page {
 
   private readonly selectedCategory = signal<string | null>(null);
 
-    protected readonly categories = computed(() => {
+  protected readonly categories = computed(() => {
     const byKey = new Map<string, string>();
     for (const recipe of this.recipeService.recipes()) {
       const name = recipe.category.trim();
@@ -56,9 +56,7 @@ export class Tab1Page {
         byKey.set(key, name.charAt(0).toLocaleUpperCase('cs') + name.slice(1));
       }
     }
-    return [...byKey]
-      .map(([key, label]) => ({ key, label }))
-      .sort((a, b) => a.label.localeCompare(b.label, 'cs'));
+    return [...byKey].map(([key, label]) => ({ key, label })).sort((a, b) => a.label.localeCompare(b.label, 'cs'));
   });
 
   protected readonly activeCategory = computed(() => {

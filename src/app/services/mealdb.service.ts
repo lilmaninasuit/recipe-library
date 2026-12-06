@@ -23,9 +23,7 @@ export class MealDbService {
   private readonly http = inject(HttpClient);
 
   async search(query: string): Promise<MealResult[]> {
-    const response = await firstValueFrom(
-      this.http.get<SearchResponse>(API_URL, { params: { s: query } }),
-    );
+    const response = await firstValueFrom(this.http.get<SearchResponse>(API_URL, { params: { s: query } }));
     return (response.meals ?? []).map((dto) => this.toResult(dto));
   }
 

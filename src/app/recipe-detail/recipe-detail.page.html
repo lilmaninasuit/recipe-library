@@ -5,29 +5,29 @@
     </ion-buttons>
     <ion-title>{{ recipe()?.title ?? 'Recept' }}</ion-title>
     @if (recipe(); as r) {
-      <ion-buttons slot="end">
-        <ion-button (click)="toggleFavorite()">
-          <ion-icon slot="icon-only" [name]="r.favorite ? 'heart' : 'heart-outline'"></ion-icon>
-        </ion-button>
-      </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleFavorite()">
+        <ion-icon slot="icon-only" [name]="r.favorite ? 'heart' : 'heart-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
     }
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
   @if (recipe(); as r) {
-    <p>{{ r.category }} · {{ r.prepTimeMin }} min</p>
+  <p>{{ r.category }} · {{ r.prepTimeMin }} min</p>
 
-    <h3>Ingredience</h3>
-    <ion-list>
-      @for (i of r.ingredients; track $index) {
-        <ion-item><ion-label>{{ i }}</ion-label></ion-item>
-      }
-    </ion-list>
+  <h3>Ingredience</h3>
+  <ion-list>
+    @for (i of r.ingredients; track $index) {
+    <ion-item><ion-label>{{ i }}</ion-label></ion-item>
+    }
+  </ion-list>
 
-    <h3>Postup</h3>
-    <p style="white-space: pre-line">{{ r.steps || 'Postup nebyl vyplněn.' }}</p>
+  <h3>Postup</h3>
+  <p style="white-space: pre-line">{{ r.steps || 'Postup nebyl vyplněn.' }}</p>
   } @else {
-    <p>Recept nebyl nalezen.</p>
+  <p>Recept nebyl nalezen.</p>
   }
 </ion-content>
